@@ -1,0 +1,288 @@
+/*! Image Uploader - v1.2.3 - 26/11/2019
+ * Copyright (c) 2019 Christian Bayer; Licensed MIT */
+
+
+/* Icons Font Face*/
+
+@font-face {
+    font-family: 'Image Uploader Icons';
+    src: url('../fonts/iu.eot');
+    src: url('../fonts/iu.eot') format('embedded-opentype'), url('../fonts/iu.ttf') format('truetype'), url('../fonts/iu.woff') format('woff'), url('../fonts/iu.svg') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/* Icons class */
+
+[class^="iui-"],
+[class*="iui-"] {
+    font-family: 'Image Uploader Icons' !important;
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Icon Close */
+
+.iui-close:before {
+    content: "\e900";
+}
+
+
+/* Icon Cloud Upload */
+
+.iui-cloud-upload:before {
+    content: "\e901";
+}
+
+
+/* Base style */
+
+.image-uploader {
+    min-height: 10rem;
+    border: 1px solid #d9d9d9;
+    position: relative;
+}
+
+
+/* Style on hover */
+
+.image-uploader.drag-over {
+    background-color: #f3f3f3;
+}
+
+
+/* Hide the file input */
+
+.image-uploader input[type="file"] {
+    width: 0;
+    height: 0;
+    position: absolute;
+    z-index: -1;
+    opacity: 0;
+}
+
+
+/* Text container */
+
+.image-uploader .upload-text {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.image-uploader .upload-text i {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: .5rem;
+}
+
+.image-uploader .upload-text span {
+    display: block;
+}
+
+
+/* Hide the text if there is at least one uploaded image */
+
+.image-uploader.has-files .upload-text {
+    display: none;
+}
+
+
+/* Uploaded images container */
+
+.image-uploader .uploaded {
+    display: flex;
+    flex-flow: column;
+    padding: 0.5rem 0.5rem .5rem 0.5rem;
+    width: calc(50% - 1rem);
+    line-height: 0;
+}
+
+.desc {
+    position: relative;
+}
+
+.image-uploader .uploaded .image-container {
+    /* display: flex; */
+    width: 50%;
+    height: 200px;
+    padding: 0.5rem 0.5rem .5rem 0.5rem;
+    line-height: 0;
+}
+
+.image-uploader .uploaded .input-text-container, .input-text-container {
+    /* display: flex; */
+    width: 50%;
+    padding: 0.5rem 0.5rem .5rem 0.5rem;
+    line-height: 0;
+}
+
+.image-uploader .uploaded .uploaded-image {
+    /* top: 2rem; */
+    display: flex;
+    width: 100%;
+    padding-bottom: .5rem;
+    height: 205px;
+    position: relative;
+    margin: .5rem;
+    background: #f3f3f3;
+    cursor: default;
+}
+
+.image-uploader .uploaded .uploaded-image img {
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+    position: absolute;
+}
+
+form>button {
+    -webkit-appearance: none;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border: none;
+    background-color: #50ce7d;
+    color: #fff;
+    text-transform: uppercase;
+    display: block;
+    margin: 2rem auto 2rem 0;
+    font-size: 1em;
+}
+
+.input-field {
+    position: relative;
+    margin-top: 2.2rem;
+}
+
+.input-field label {
+    width: 50%;
+    color: #000000;
+    position: absolute;
+    top: 0;
+    left: 5px;
+    height: 100%;
+    font-size: 1em;
+    cursor: text;
+    -webkit-transition: -webkit-transform .2s ease-out;
+    transition: -webkit-transform .2s ease-out;
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%;
+    text-align: initial;
+    -webkit-transform: translateY(7px);
+    transform: translateY(7px);
+    pointer-events: none;
+}
+
+input {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    width: 50%;
+    line-height: normal;
+    font-size: 1em;
+    padding: 0;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    -webkit-box-sizing: content-box;
+    box-sizing: content-box;
+    margin: 0;
+    color: rgba(0, 0, 0, 0.72);
+    background-position: center bottom, center calc(100% - 1px);
+    background-repeat: no-repeat;
+    background-size: 0 2px, 100% 1px;
+    -webkit-transition: background 0s ease-out 0s;
+    -o-transition: background 0s ease-out 0s;
+    transition: background 0s ease-out 0s;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#2196f3), to(#2196f3)), -webkit-gradient(linear, left top, left bottom, from(#d9d9d9), to(#d9d9d9));
+    background-image: -webkit-linear-gradient(#2196f3, #2196f3), -webkit-linear-gradient(#d9d9d9, #d9d9d9);
+    background-image: -o-linear-gradient(#2196f3, #2196f3), -o-linear-gradient(#d9d9d9, #d9d9d9);
+    background-image: linear-gradient(#2196f3, #2196f3), linear-gradient(#d9d9d9, #d9d9d9);
+    height: 2.4em;
+}
+
+
+/* Delete image button */
+
+.image-uploader .uploaded .uploaded-image .delete-image {
+    display: none;
+    cursor: pointer;
+    position: relative;
+    top: 0.5rem;
+    left: calc(100% - 2rem);
+    border-radius: 50%;
+    padding: .3rem;
+    line-height: 1;
+    background-color: rgba(0, 0, 0, .5);
+    -webkit-appearance: none;
+    border: none;
+}
+
+.image-uploader .uploaded .uploaded-image:hover .delete-image {
+    display: block;
+}
+
+.image-uploader .uploaded .uploaded-image .delete-image i {
+    display: block;
+    color: #fff;
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 1.4rem;
+    line-height: 1.4rem;
+}
+
+@media screen and (max-width: 1366px) {
+    .image-uploader .uploaded .uploaded-image {
+        width: calc(20% - 1rem);
+        padding-bottom: calc(20% - 1rem);
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .image-uploader .uploaded {
+        padding: .4rem;
+    }
+    .image-uploader .uploaded .uploaded-image {
+        width: calc(25% - .8rem);
+        padding-bottom: calc(25% - .4rem);
+        margin: .4rem;
+    }
+}
+
+@media screen and (max-width: 786px) {
+    .image-uploader .uploaded {
+        padding: .3rem;
+    }
+    .image-uploader .uploaded .uploaded-image {
+        width: calc(33.3333333333% - .6rem);
+        padding-bottom: calc(33.3333333333% - .3rem);
+        margin: .3rem;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .image-uploader .uploaded {
+        padding: .2rem;
+    }
+    .image-uploader .uploaded .uploaded-image {
+        width: calc(50% - .4rem);
+        padding-bottom: calc(50% - .4rem);
+        margin: .2rem;
+    }
+}
